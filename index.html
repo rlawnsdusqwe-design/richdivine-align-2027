@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>body{margin:0}</style>
+<title>2027 리치디바인 얼라인</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;700&family=Sora:wght@300;600&display=swap">
+<style>
+/* Layout: one letterboxed 16:9 stage; a canvas draws the scene (circles → line → point → vertical line), HTML captions sit lower-left. Single dark look by choice. */
+:root{
+  --ground:#06070a; --ink:#f2eee5; --dim:#8c8a84; --gold:#d9b46c; --line:rgba(242,238,229,.14);
+  --kr:"Noto Sans KR",system-ui,sans-serif; --en:"Sora","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--ground);color:var(--ink);font-family:var(--kr);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;box-sizing:border-box}
+.frame{height:100%;container-type:size;display:grid;place-items:center;background:var(--ground)}
+.frame:fullscreen{padding:0}
+.stage{position:relative;width:min(100cqw,177.78cqh);max-width:100%;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;cursor:pointer;
+  background:radial-gradient(120% 90% at 70% 10%,#11131a 0%,var(--ground) 60%)}
+.stage:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.brand{position:absolute;left:6.5cqw;top:4.2cqw;font:600 1cqw/1 var(--en);letter-spacing:.38em;color:var(--dim)}
+.tools{position:absolute;right:max(2.4cqw,8px);top:max(2.4cqw,8px);display:flex;align-items:center;gap:4px}
+.count{font:300 max(1cqw,11px)/1 var(--en);letter-spacing:.14em;color:var(--dim);padding:0 8px;font-variant-numeric:tabular-nums}
+.tools button{width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:var(--dim);display:grid;place-items:center;cursor:pointer;transition:color .15s ease,background .15s ease}
+.tools button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.tools button:active{transform:translateY(1px)}
+.tools button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.tools svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.progress{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.hint{position:absolute;right:6.5cqw;bottom:4.2cqw;font:300 max(.9cqw,10px)/1 var(--en);letter-spacing:.2em;color:var(--dim);transition:opacity .6s ease}
+
+.cap{position:absolute;left:6.5cqw;bottom:7.6cqw;max-width:82cqw;pointer-events:none;visibility:hidden}
+.cap.narrow{max-width:47cqw}
+.cap.on{visibility:visible}
+.cap h2{margin:0;font-size:3.1cqw;font-weight:700;line-height:1.38;letter-spacing:-.025em;text-wrap:balance}
+.cap h2 em{font-style:normal;color:var(--gold)}
+.cap .eb{font:600 1.05cqw/1 var(--en);letter-spacing:.34em;color:var(--gold);margin-bottom:1.6cqw}
+.ln{display:block}
+.r{opacity:0;transform:translateY(1.4cqw);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 1ms)}
+.cap.on .r{opacity:1;transform:none}
+
+.title{bottom:auto;top:50%;translate:0 -50%;max-width:52cqw}
+.title .yr{font:300 2.2cqw/1 var(--en);letter-spacing:.3em;color:var(--gold)}
+.title .rd{font:600 5.4cqw/1.05 var(--en);letter-spacing:.04em;margin-top:2cqw}
+.title .al{font:300 10.4cqw/1 var(--en);letter-spacing:.06em;color:var(--gold);margin-top:.4cqw;margin-left:-.5cqw}
+.title .kr{font:500 1.75cqw/1.5 var(--kr);color:var(--ink);margin-top:2.6cqw;letter-spacing:.02em}
+.title .kr span{color:var(--dim);margin:0 .8cqw}
+
+.cap.top{bottom:auto;top:11cqw}
+.film,.final{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none;background:#000}
+.film.on,.final.on{opacity:1}
+.brand,.hint,.tools{transition:opacity .6s ease}
+.cine .brand,.cine .hint,.cine .progress{opacity:0}
+.cine .tools{opacity:.2}.cine .tools:hover,.cine .tools:focus-within{opacity:1}
+@media (prefers-reduced-motion: reduce){.r,.progress,.hint{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="발표 화면" aria-label="2027 리치디바인 얼라인 발표">
+    <canvas aria-hidden="true"></canvas>
+    <div class="brand">RICHDIVINE</div>
+
+    <div class="cap" data-s="0"><h2><span class="ln r" style="--d:500">리치디바인은</span><span class="ln r" style="--d:800">전문직의 <em>경제적 성공</em>을 이끄는 기업입니다.</span></h2></div>
+    <div class="cap" data-s="1"><h2><span class="ln r" style="--d:300">전문직의 성공에는</span><span class="ln r" style="--d:600">여러 가지 조건이 필요합니다.</span></h2></div>
+    <div class="cap" data-s="2"><h2><span class="ln r" style="--d:200">지금까지는 이 성공을 위해</span><span class="ln r" style="--d:500">모든 것을 하나하나 섭렵해야 했습니다.</span></h2></div>
+    <div class="cap" data-s="3"><h2><span class="ln r" style="--d:200">하지만 리치디바인은 이 모든 조건을</span><span class="ln r" style="--d:500"><em>하나의 프로세스로 정렬</em>했습니다.</span></h2></div>
+    <div class="cap" data-s="4"><h2><span class="ln r" style="--d:300">그리고 다시,</span><span class="ln r" style="--d:600">이 모든 것을 <em>한데 모아</em></span></h2></div>
+    <div class="cap narrow" data-s="5"><h2><span class="ln r" style="--d:600">전문직들을</span><span class="ln r" style="--d:900"><em>전문직의 성공</em>으로</span><span class="ln r" style="--d:1200">이끌고 있습니다.</span></h2></div>
+    <div class="cap narrow" data-s="6"><div class="eb r">2027</div><h2><span class="ln r" style="--d:250">이제 2027년, 리치디바인은</span><span class="ln r" style="--d:550">전문직 성공의 <em>기준을 넘어섭니다.</em></span></h2></div>
+    <div class="cap narrow top" data-s="7"><h2><span class="ln r" style="--d:300">성공의 기준이</span><span class="ln r" style="--d:600">리치디바인을 쫓아가는</span><span class="ln r" style="--d:900"><em>분기점의 해</em>를 맞이합시다.</span></h2></div>
+    <video class="film" src="media/opening.mp4" poster="media/point.webp" playsinline preload="auto" aria-label="오프닝 영상: 손끝으로 점을 건드려 사선을 긋는 장면"></video>
+    <img class="final" src="media/poster.webp" alt="RICHDIVINE ALIGN, 2027 리치디바인 전략발표 메인 포스터">
+
+    <div class="tools">
+      <span class="count" aria-live="polite"></span>
+      <button type="button" data-a="replay" aria-label="이 장면 다시 재생"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      <button type="button" data-a="full" aria-label="전체화면으로 보기"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <div class="hint">CLICK  ·  →</div>
+    <div class="progress"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+const stage=document.getElementById('stage'), frame=document.getElementById('frame'), cv=stage.querySelector('canvas'), g=cv.getContext('2d');
+const caps=[...stage.querySelectorAll('.cap')], countEl=stage.querySelector('.count'), prog=stage.querySelector('.progress'), hint=stage.querySelector('.hint');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N_SCENES=10, GOLD='#d9b46c', INK='242,238,229', GOLDRGB='217,180,108';
+let W=1,H=1,dpr=1;
+
+/* ---------- helpers ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const eo=t=>1-Math.pow(1-t,3);
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,p)=>a+(b-a)*p;
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- world: 20 conditions on a plane (units: stage heights) ---------- */
+const C0={x:0.889,y:0.40}, S=0.36, F=5;
+const GROUPS=['교육 MBA','본업 성장','세일즈 성장','놀이문화','AMD 관리자 성장','전문직 성공'];
+const LIST=[['본업',1],['컨설팅',2],['보험',2],['화법',2],['AI',4],['세무',0],['네트워크',3],['자산관리',5],['리더십',4],['브랜딩',1],
+            ['투자',5],['경영지식',0],['세일즈',2],['커뮤니티',3],['마케팅',5],['조직관리',4],['재무',0],['전문성',1],['자기관리',3],['협상',5]];
+const CELLS=[6,13,0,9,17,3,11,19,5,15,1,8,14,2,18,7,12,4,16,10];
+const R1=rng(7);
+const NODES=LIST.map(([name,grp],i)=>{const c=CELLS[i],col=c%5,row=Math.floor(c/5);
+  return{name,grp,bx:-1.4+col*0.7+(R1()-.5)*0.32,bz:-0.6+row*0.4+(R1()-.5)*0.16}});
+const TOUR=[0,7,13,2,18,9,4,15,11,1,16,6,19,3,12,8,17,5,14,10];
+const gx=k=>-1.5+k*0.6;
+const DISC=0.105;
+
+function pr(x,y,z,yaw,pitch){
+  const x1=x*Math.cos(yaw)-z*Math.sin(yaw), z1=x*Math.sin(yaw)+z*Math.cos(yaw);
+  const y2=y*Math.cos(pitch)-z1*Math.sin(pitch), z2=y*Math.sin(pitch)+z1*Math.cos(pitch);
+  const k=F/(F+z2); return[C0.x+x1*S*k, C0.y-y2*S*k, k];
+}
+
+/* ---------- path: vertical line, then a curve past the standard ---------- */
+const B={x:1.25,y:0.92}, A={x:1.25,y:0.36}, CT={x:1.25,y:0.16}, E={x:1.56,y:0.18};
+const L1=B.y-A.y, CURVE=[]; let Lc=0;
+(function(){let px=A.x,py=A.y;CURVE.push({x:px,y:py,s:0});
+  for(let i=1;i<=80;i++){const u=i/80,x=(1-u)*(1-u)*A.x+2*(1-u)*u*CT.x+u*u*E.x,y=(1-u)*(1-u)*A.y+2*(1-u)*u*CT.y+u*u*E.y;
+    Lc+=Math.hypot(x-px,y-py);CURVE.push({x,y,s:Lc});px=x;py=y;}})();
+const LTOT=L1+Lc, LTAIL=0.78;
+function path(s){
+  if(s<=L1) return{x:B.x,y:B.y-s,nx:1,ny:0};
+  const d=Math.min(s-L1,Lc); let i=1; while(i<CURVE.length-1&&CURVE[i].s<d)i++;
+  const a=CURVE[i-1],b=CURVE[i],u=(d-a.s)/((b.s-a.s)||1),tx=b.x-a.x,ty=b.y-a.y,l=Math.hypot(tx,ty)||1;
+  return{x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,u),nx:-ty/l,ny:tx/l};
+}
+
+/* ---------- followers: the many professionals ---------- */
+const NF=220, R2=rng(42);
+const FOL=Array.from({length:NF},(_,k)=>{const lag=Math.pow((k+R2())/NF,1.1);
+  return{lag,off:(R2()-.5)*0.17*Math.pow(lag,0.75),off0:(R2()-.5)*1.5,s0:-0.12-R2()*0.55,ph:R2()*6.283,dl:R2()*0.35,sz:0.6+R2()*0.6}});
+function folPos(f,lead,T,w){const p=path(lead-f.lag*LTAIL),o=f.off+(w?Math.sin(T*0.9+f.ph)*0.004:0);return[p.x+p.nx*o,p.y+p.ny*o]}
+const GRID=k=>[1.04+(k%22)*0.027,0.30+Math.floor(k/22)*0.042];
+
+/* ---------- drawing primitives (canvas transform = stage-height units) ---------- */
+function font(sz,w,fam){g.font=`${w} ${sz}px ${fam}`}
+function text(str,x,y,sz,color,align,w,fam){g.save();g.translate(x,y);g.scale(1/H,1/H);font(sz*H,w||500,fam||'"Noto Sans KR",sans-serif');g.fillStyle=color;g.textAlign=align||'center';g.textBaseline='middle';g.fillText(str,0,0);g.restore()}
+function leader(x,y,sc,al,T){
+  if(sc<=0||al<=0)return;
+  g.save();g.globalAlpha=al;
+  const gr=g.createRadialGradient(x,y,0,x,y,0.11*sc);gr.addColorStop(0,`rgba(${GOLDRGB},.38)`);gr.addColorStop(1,`rgba(${GOLDRGB},0)`);
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,0.11*sc,0,7);g.fill();
+  const ph=(T%2.6)/2.6;g.strokeStyle=`rgba(${GOLDRGB},${0.5*(1-ph)})`;g.lineWidth=1.2/H;g.beginPath();g.arc(x,y,(0.022+0.05*ph)*sc,0,7);g.stroke();
+  g.fillStyle=GOLD;g.beginPath();g.arc(x,y,0.016*sc,0,7);g.fill();
+  g.restore();
+}
+function disc(x,y,k,sinp,al,label,lal){
+  if(al<=0)return;
+  const rx=DISC*S*k, ry=Math.max(rx*Math.abs(sinp),0.6/H);
+  g.save();g.globalAlpha=al;g.strokeStyle=`rgba(${INK},.62)`;g.lineWidth=1.2/H;g.fillStyle='rgba(12,13,18,.9)';
+  g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill();g.stroke();
+  if(lal>0&&Math.abs(sinp)>0.02){g.globalAlpha=al*lal;g.save();g.translate(x,y);g.scale(1,Math.abs(sinp));text(label,0,0,0.0165*k,`rgba(${INK},.92)`);g.restore()}
+  g.restore();
+}
+function line(x1,y1,x2,y2,color,w){g.strokeStyle=color;g.lineWidth=w/H;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+
+/* ---------- scenes ---------- */
+function nodesWorld(i,m){const n=NODES[i];return[lerp(n.bx,gx(n.grp),m),0,lerp(n.bz,0,m)]}
+
+function drawEdges(count,partial,yaw,pitch,m,al,goldTip){
+  if(al<=0)return;g.save();g.globalAlpha=al;
+  for(let e=0;e<count;e++){
+    const a=pr(...nodesWorld(TOUR[e],m),yaw,pitch),b=pr(...nodesWorld(TOUR[e+1],m),yaw,pitch);
+    const p=e===count-1?partial:1; if(p<=0)continue;
+    line(a[0],a[1],lerp(a[0],b[0],p),lerp(a[1],b[1],p),(goldTip&&e===count-1&&p<1)?GOLD:`rgba(${INK},.30)`,1.1);
+  }
+  g.restore();
+}
+function drawNodes(yaw,pitch,m,alFn,lal){
+  const sp=Math.sin(pitch);
+  const order=NODES.map((n,i)=>i);
+  order.forEach(i=>{const w=nodesWorld(i,m),p=pr(...w,yaw,pitch);disc(p[0],p[1],p[2],sp,alFn(i),NODES[i].name,lal)});
+}
+function drawStages(yaw,pitch,lineP,dotFn,labelAl){
+  const a=pr(-1.78,0,0,yaw,pitch),b=pr(1.78,0,0,yaw,pitch);
+  if(lineP>0)line(a[0],a[1],lerp(a[0],b[0],lineP),lerp(a[1],b[1],lineP),`rgba(${INK},.42)`,1.2);
+  GROUPS.forEach((name,k)=>{const al=dotFn(k);if(al<=0)return;const p=pr(gx(k),0,0,yaw,pitch);
+    g.save();g.globalAlpha=al;g.fillStyle=k===5?GOLD:`rgb(${INK})`;g.beginPath();g.arc(p[0],p[1],(k===5?0.012:0.008)*p[2],0,7);g.fill();
+    if(labelAl>0){g.globalAlpha=al*labelAl;
+      text('0'+(k+1),p[0],p[1]-0.045,0.0125,`rgba(${GOLDRGB},.85)`,'center',300,'Sora,sans-serif');
+      text(name,p[0],p[1]+0.05,0.019,k===5?GOLD:`rgb(${INK})`,'center',k===5?700:500);
+      if(k<5){const q=pr(gx(k)+0.3,0,0,yaw,pitch);text('›',q[0],q[1]+0.05,0.022,`rgba(${INK},.35)`,'center',300)}}
+    g.restore();});
+}
+
+const SC=[
+ // 0 intro: one point
+ (t,T)=>{const a=eo(seg(t,0.2,1.4));leader(C0.x,C0.y,a,a,T)},
+ // 1 conditions scatter
+ (t,T)=>{const l=1-seg(t,0,0.6);leader(C0.x,C0.y,l,l,T);
+   const P=Math.PI/2,sp=1;
+   NODES.forEach((n,i)=>{const p=eo(seg(t,0.25+0.055*i,1.35+0.055*i));if(p<=0)return;
+     const q=pr(n.bx*p,0,n.bz*p,0,P);disc(q[0],q[1],q[2],sp,p,n.name,p)})},
+ // 2 connect one by one
+ (t,T)=>{const P=Math.PI/2,x=(t-0.5)/0.24,c=clamp(Math.floor(x)+1,0,TOUR.length-1),part=clamp(x-Math.floor(x),0,1);
+   const full=x>=TOUR.length-1;drawEdges(full?TOUR.length-1:c,full?1:part,0,P,0,1,true);drawNodes(0,P,0,()=>1,1)},
+ // 3 rotate the view: plane → line, then align into process
+ (t,T)=>{const r=eio(seg(t,0.3,2.2)),pitch=Math.PI/2*(1-r),yaw=0.42*Math.sin(Math.PI*r),m=eio(seg(t,2.0,3.2));
+   drawEdges(TOUR.length-1,1,yaw,pitch,m,1-seg(t,0,0.9),false);
+   drawStages(yaw,pitch,eio(seg(t,2.7,3.7)),k=>seg(t,3.0+0.22*k,3.4+0.22*k),1);
+   drawNodes(yaw,pitch,m,()=>1-seg(t,2.9,3.5),1-seg(t,1.3,1.9))},
+ // 4 rotate again: line → point → RICHDIVINE
+ (t,T)=>{const yaw=Math.PI/2*eio(seg(t,0.4,2.6));
+   drawStages(yaw,0,1-seg(t,2.2,2.6),k=>1-seg(t,2.3,2.8),1-seg(t,0,0.6));
+   const a=eo(seg(t,2.3,3.2));leader(C0.x,C0.y,a,a,T);
+   text('리치디바인',C0.x,C0.y+0.07,0.02,`rgba(${GOLDRGB},${seg(t,2.8,3.4)})`,'center',500)},
+ // 5 vertical line of professional success, the many follow
+ (t,T)=>{const p=eio(seg(t,0,1.3)),lx=lerp(C0.x,A.x,p),ly=lerp(C0.y,A.y,p);
+   const d=eio(seg(t,0.9,2.0));if(d>0)line(A.x,A.y,A.x,lerp(A.y,B.y+0.1,d),`rgba(${INK},.5)`,1.4);
+   drawLineLabel(seg(t,1.8,2.4));
+   FOL.forEach(f=>{const q=eo(seg(t,1.4+f.lag*1.3+f.dl,3.2+f.lag*1.3+f.dl));if(q<=0)return;
+     const s=lerp(f.s0,L1-f.lag*LTAIL,q),o=lerp(f.off0,f.off,q)+Math.sin(T*0.9+f.ph)*0.004*q,pt=path(s);
+     dot(pt.x+pt.nx*o,pt.y+pt.ny*o,f,q)});
+   drawProLabel(seg(t,3.2,3.8));
+   leader(lx,ly,1,1,T);text('리치디바인',lx+0.035,ly,0.018,`rgba(${GOLDRGB},.95)`,'left',500)},
+ // 6 beyond the standard: the line follows the circle
+ (t,T)=>{const lead=lerp(L1,LTOT,eio(seg(t,0.5,3.2)));
+   line(A.x,A.y,A.x,B.y+0.1,`rgba(${INK},.5)`,1.4);drawLineLabel(1);drawStandard(seg(t,0.1,0.7),T,0);
+   drawCurve(lead,1);
+   FOL.forEach(f=>{const[x,y]=folPos(f,lead,T,true);dot(x,y,f,1)});drawProLabel(1);
+   const L=path(lead);leader(L.x,L.y,1,1,T);text('리치디바인',L.x+0.035,L.y,0.018,`rgba(${GOLDRGB},.95)`,'left',500)},
+ // 7 the turning year, then everything gathers into one big point
+ (t,T)=>{const PX=0.444,PY=0.70,c=eio(seg(t,2.2,4.0)),keep=1-seg(t,2.0,2.9);
+   g.fillStyle=`rgba(0,0,0,${seg(t,2.4,4.0)})`;g.fillRect(-1,-1,4,3);
+   if(keep>0){g.save();g.globalAlpha=keep;line(A.x,A.y,A.x,B.y+0.1,`rgba(${INK},.5)`,1.4);drawLineLabel(1);drawStandard(1,T,seg(t,0.3,1.1));drawCurve(LTOT,1);drawProLabel(1);g.restore()}
+   FOL.forEach(f=>{const[x,y]=folPos(f,LTOT,T,true),q=eio(seg(t,2.0+f.lag*0.7,3.4+f.lag*0.7));if(q>=1)return;dot(lerp(x,PX,q),lerp(y,PY,q),f,1-q*0.6)});
+   const lx=lerp(E.x,PX,c),ly=lerp(E.y+Math.sin(T*0.8)*0.004,PY,c);
+   leader(lx,ly,lerp(1.12,1.6,c),1,T);
+   if(keep>0)text('리치디바인',lx+0.038,ly,0.018,`rgba(${GOLDRGB},${0.95*keep})`,'left',500)},
+ // 8 film, 9 poster: canvas stays black
+ (t,T)=>{g.fillStyle='#000';g.fillRect(-1,-1,4,3)},
+ (t,T)=>{g.fillStyle='#000';g.fillRect(-1,-1,4,3)}
+];
+function dot(x,y,f,al,align){
+  const a=align||0, r=lerp(0.0036*f.sz*(1-f.lag*0.35),0.0042,a), o=lerp(0.85-0.5*f.lag,0.78,a);
+  g.fillStyle=`rgba(${INK},${o*al})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+}
+function drawLineLabel(al){if(al<=0)return;g.save();g.globalAlpha=al;g.translate(A.x-0.115,0.68);g.rotate(-Math.PI/2);
+  text('전문직 성공',0,0,0.017,`rgba(${INK},.75)`,'center',500);g.restore()}
+function drawProLabel(al){if(al<=0)return;text('수많은 전문직',A.x+0.17,0.84,0.016,`rgba(${INK},${0.55*al})`,'left',300)}
+function drawStandard(al,T,mark){
+  if(al>0){g.save();g.globalAlpha=al;line(A.x-0.07,A.y,A.x+0.07,A.y,`rgba(${INK},.55)`,1.2);
+    text('지금까지의 기준',A.x-0.09,A.y,0.016,`rgba(${INK},.7)`,'right',400);g.restore()}
+  if(mark>0){const ph=(T%2.2)/2.2;g.save();g.globalAlpha=mark;
+    g.strokeStyle=`rgba(${GOLDRGB},${0.7*(1-ph)})`;g.lineWidth=1.2/H;g.beginPath();g.arc(A.x,A.y,0.018+0.045*ph,0,7);g.stroke();
+    g.fillStyle=GOLD;g.beginPath();g.arc(A.x,A.y,0.007,0,7);g.fill();
+    text('2027',A.x+0.035,A.y+0.035,0.02,GOLD,'left',600,'Sora,sans-serif');
+    text('분기점',A.x+0.035,A.y+0.07,0.015,`rgba(${GOLDRGB},.8)`,'left',500);g.restore()}
+}
+function drawCurve(lead,al){
+  if(lead<=L1)return;g.save();g.globalAlpha=al;g.strokeStyle=GOLD;g.lineWidth=1.8/H;g.beginPath();g.moveTo(A.x,A.y);
+  const d=lead-L1;for(const c of CURVE){if(c.s>d)break;g.lineTo(c.x,c.y)}const p=path(lead);g.lineTo(p.x,p.y);g.stroke();g.restore();
+}
+
+/* ---------- player ---------- */
+let cur=0,t0=performance.now();
+const film=stage.querySelector('.film'),finalImg=stage.querySelector('.final');
+film.addEventListener('ended',()=>{if(cur===8)show(9)});
+function resize(){const r=stage.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+new ResizeObserver(resize).observe(stage);resize();
+function show(n){
+  cur=clamp(n,0,N_SCENES-1);t0=performance.now();
+  caps.forEach(c=>c.classList.remove('on'));
+  const c=caps.find(c=>+c.dataset.s===cur);if(c){void c.offsetWidth;requestAnimationFrame(()=>c.classList.add('on'))}
+  countEl.textContent=String(cur+1).padStart(2,'0')+' / '+String(N_SCENES).padStart(2,'0');
+  prog.style.width=((cur+1)/N_SCENES*100)+'%';
+  if(cur>0)hint.style.opacity='0';
+  stage.classList.toggle('cine',cur>=8);
+  if(cur===8){film.currentTime=0;film.classList.add('on');finalImg.classList.remove('on');
+    const p=film.play();if(p&&p.catch)p.catch(()=>{film.muted=true;film.play().catch(()=>{})});}
+  else{film.pause();film.classList.toggle('on',cur===9);finalImg.classList.toggle('on',cur===9)}
+}
+function frameLoop(now){
+  const t=reduce?99:(now-t0)/1000, T=now/1000;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  g.setTransform(dpr*H,0,0,dpr*H,0,0);
+  SC[cur](t,T);
+  requestAnimationFrame(frameLoop);
+}
+stage.addEventListener('click',e=>{
+  if(e.target.closest('button'))return;
+  const r=stage.getBoundingClientRect();show(e.clientX-r.left<r.width*0.22?cur-1:cur+1);
+});
+stage.querySelector('.tools').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;e.stopPropagation();
+  if(b.dataset.a==='replay')show(cur);
+  if(b.dataset.a==='full')toggleFull();
+});
+function toggleFull(){try{if(document.fullscreenElement){document.exitFullscreen()}else{const p=frame.requestFullscreen&&frame.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}}catch(_){}}
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==='Home')show(0);
+  else if(e.key==='End')show(N_SCENES-1);
+  else if(e.key==='r'||e.key==='R')show(cur);
+  else if(e.key==='f'||e.key==='F')toggleFull();
+});
+document.addEventListener('fullscreenchange',()=>stage.focus());
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{show(0);requestAnimationFrame(frameLoop)});
+})();
+</script>
+
+</body>
+</html>
