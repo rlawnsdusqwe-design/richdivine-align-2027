@@ -58,6 +58,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cap.top{bottom:auto;top:11cqw}
 .film,.final{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none;background:#000}
 .film.on,.final.on{opacity:1}
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.clip.on{opacity:1}
 .brand,.hint,.tools{transition:opacity .6s ease}
 .cine .brand,.cine .hint,.cine .progress{opacity:0}
 .cine .tools{opacity:.2}.cine .tools:hover,.cine .tools:focus-within{opacity:1}
@@ -80,6 +82,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     <div class="cap narrow" data-s="6"><div class="eb r">2027</div><h2><span class="ln r" style="--d:250">이제 2027년, 리치디바인은</span><span class="ln r" style="--d:550">전문직 성공의 <em>기준을 넘어섭니다.</em></span></h2></div>
     <div class="cap narrow top" data-s="7"><h2><span class="ln r" style="--d:300">성공의 기준이</span><span class="ln r" style="--d:600">리치디바인을 쫓아가는</span><span class="ln r" style="--d:900"><em>분기점의 해</em>를 맞이합시다.</span></h2></div>
     <video class="film" src="media/opening.mp4" poster="media/point.webp" playsinline preload="auto" aria-label="오프닝 영상: 손끝으로 점을 건드려 사선을 긋는 장면"></video>
+    <video class="clip" src="media/snl.mp4" playsinline preload="metadata" aria-label="SNL 홍보 영상"></video>
     <img class="final" src="media/poster.webp" alt="RICHDIVINE ALIGN, 2027 리치디바인 전략발표 메인 포스터">
 
     <div class="tools">
@@ -97,7 +100,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 const stage=document.getElementById('stage'), frame=document.getElementById('frame'), cv=stage.querySelector('canvas'), g=cv.getContext('2d');
 const caps=[...stage.querySelectorAll('.cap')], countEl=stage.querySelector('.count'), prog=stage.querySelector('.progress'), hint=stage.querySelector('.hint');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const N_SCENES=10, GOLD='#d9b46c', INK='242,238,229', GOLDRGB='217,180,108';
+const N_SCENES=11, GOLD='#d9b46c', INK='242,238,229', GOLDRGB='217,180,108';
 let W=1,H=1,dpr=1;
 
 /* ---------- helpers ---------- */
@@ -245,6 +248,7 @@ const SC=[
    if(keep>0)text('리치디바인',lx+0.038,ly,0.018,`rgba(${GOLDRGB},${0.95*keep})`,'left',500)},
  // 8 film, 9 poster: canvas stays black
  (t,T)=>{g.fillStyle='#000';g.fillRect(-1,-1,4,3)},
+ (t,T)=>{g.fillStyle='#000';g.fillRect(-1,-1,4,3)},
  (t,T)=>{g.fillStyle='#000';g.fillRect(-1,-1,4,3)}
 ];
 function dot(x,y,f,al,align){
@@ -270,7 +274,7 @@ function drawCurve(lead,al){
 
 /* ---------- player ---------- */
 let cur=0,t0=performance.now();
-const film=stage.querySelector('.film'),finalImg=stage.querySelector('.final');
+const film=stage.querySelector('.film'),finalImg=stage.querySelector('.final'),clip=stage.querySelector('.clip');
 film.addEventListener('ended',()=>{if(cur===8)show(9)});
 function resize(){const r=stage.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -286,6 +290,9 @@ function show(n){
   if(cur===8){film.currentTime=0;film.classList.add('on');finalImg.classList.remove('on');
     const p=film.play();if(p&&p.catch)p.catch(()=>{film.muted=true;film.play().catch(()=>{})});}
   else{film.pause();film.classList.toggle('on',cur===9);finalImg.classList.toggle('on',cur===9)}
+  if(cur===10){clip.currentTime=0;clip.classList.add('on');
+    const q=clip.play();if(q&&q.catch)q.catch(()=>{clip.muted=true;clip.play().catch(()=>{})});}
+  else{clip.pause();clip.classList.remove('on')}
 }
 function frameLoop(now){
   const t=reduce?99:(now-t0)/1000, T=now/1000;
